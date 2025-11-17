@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_product_template_form_inherit_fusion_fabric" model="ir.ui.view">
+            <field name="name">product.template.form.inherit.fusion.fabric</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+
+                <!-- Add new tab inside the product notebook -->
+                <xpath expr="//notebook" position="inside">
+                    <page name="fusion_fabric_printing" string="Printing Info">
+                        <group>
+                            <group>
+                                <field name="is_printable"/>
+                                <field name="garment_type"/>
+                                <field name="fabric_material"/>
+                            </group>
+                            <group>
+                                <field name="print_area_width"/>
+                                <field name="print_area_height"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>
