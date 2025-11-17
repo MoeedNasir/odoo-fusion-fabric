@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Extend sale order form view -->
+        <record id="view_order_form_inherit_fusion_fabric" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit.fusion.fabric</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="after">
+                    <field name="requires_printing" invisible="1"/>
+                    <field name="printing_status" widget="statusbar" options="{'statusbar_visible': 'requires_printing'}"/>
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/form/group[last()]" position="after">
+                    <group string="Printing Details" invisible="not requires_printing">
+                        <field name="requires_printing" invisible="1"/>
+                        <field name="design_attachment" filename="design_filename"/>
+                        <field name="design_filename" invisible="1"/>
+                        <field name="notes_for_printer"/>
+                       <div class="o_row" invisible="not design_attachment">
+                            <button name="action_approve_design" string="Approve Design" type="object" class="btn-primary"/>
+                            <button name="action_start_printing" string="Start Printing" type="object" class="btn-secondary" invisible="printing_status != 'approved'"/>
+                           <button name="action_complete_printing" string="Complete Printing" type="object" class="btn-secondary" invisible="printing_status != 'in_progress'"/>
+                       </div>
+                    </group>
+                </xpath>
+
+                <!-- Add printing info to header -->
+                <xpath expr="//sheet" position="before">
+                    <div class="alert alert-info" role="alert" invisible="not requires_printing">
+                        <strong>Printing Required:</strong>
+                        <field name="total_print_items"/> items need custom printing |
+                        Status: <field name="printing_status"/>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Extend sale order tree view -->
+        <record id="view_order_tree_inherit_fusion_fabric" model="ir.ui.view">
+            <field name="name">sale.order.tree.inherit.fusion.fabric</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list" position="inside">
+                    <field name="requires_printing" invisible="1"/>
+                    <field name="printing_status" invisible="not requires_printing"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
